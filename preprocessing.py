@@ -117,3 +117,21 @@ print(df[numeric_columns].min())
 
 print("\nMaximum Values:")
 print(df[numeric_columns].max())
+
+# STEP 12: Save Final Processed Dataset
+
+df.to_csv(
+    "dataset/processed_dataset.csv",
+    index=False
+)
+
+print("\nPreprocessing Completed Successfully!")
+
+print("Original Dataset Shape:", pd.read_csv(
+    "dataset/original_dataset.csv"
+).shape)
+
+print("Final Processed Dataset Shape:", df.shape)
+
+print("\nFinal Processed Dataset:")
+print(df.head())
