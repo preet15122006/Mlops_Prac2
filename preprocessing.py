@@ -90,3 +90,30 @@ print(df.head())
 
 print("\nUpdated Dataset Information:")
 print(df.info())
+
+# STEP 11: Feature Scaling using Min-Max Normalization
+
+from sklearn.preprocessing import MinMaxScaler
+
+scaler = MinMaxScaler()
+
+# Select numerical columns
+
+numeric_columns = df.select_dtypes(
+    include=np.number
+).columns
+
+# Apply Min-Max Scaling
+
+df[numeric_columns] = scaler.fit_transform(
+    df[numeric_columns]
+)
+
+print("\nDataset After Normalization:")
+print(df.head())
+
+print("\nMinimum Values:")
+print(df[numeric_columns].min())
+
+print("\nMaximum Values:")
+print(df[numeric_columns].max())
