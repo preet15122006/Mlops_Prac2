@@ -66,3 +66,27 @@ print(df.duplicated().sum())
 
 print("\nDataset Shape After Duplicate Removal:")
 print(df.shape)
+
+# STEP 10: Categorical Encoding
+
+categorical_columns = df.select_dtypes(
+    include=["object", "category"]
+).columns
+
+print("\nCategorical Columns:")
+print(list(categorical_columns))
+
+# Apply One-Hot Encoding
+
+df = pd.get_dummies(
+    df,
+    columns=categorical_columns,
+    drop_first=True,
+    dtype=int
+)
+
+print("\nDataset After Encoding:")
+print(df.head())
+
+print("\nUpdated Dataset Information:")
+print(df.info())
