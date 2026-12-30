@@ -21,3 +21,33 @@ print(df.isnull().sum())
 
 # Check duplicate records
 print("Duplicates:", df.duplicated().sum())
+
+# STEP 8: Handle missing values
+
+print("\nMissing Values Before Treatment:")
+print(df.isnull().sum())
+
+# Handle missing values in numerical columns
+
+for col in df.select_dtypes(include=np.number).columns:
+
+    if df[col].isnull().any():
+
+        median_value = df[col].median()
+
+        if pd.notna(median_value):
+            df[col] = df[col].fillna(median_value)
+
+# Handle missing values in categorical columns
+
+for col in df.select_dtypes(include=["object", "category"]).columns:
+
+    if df[col].isnull().any():
+
+        mode_value = df[col].mode()
+
+        if not mode_value.empty:
+            df[col] = df[col].fillna(mode_value[0])
+
+print("\nMissing Values After Treatment:")
+print(df.isnull().sum())
