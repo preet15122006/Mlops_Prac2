@@ -51,3 +51,18 @@ for col in df.select_dtypes(include=["object", "category"]).columns:
 
 print("\nMissing Values After Treatment:")
 print(df.isnull().sum())
+
+# STEP 9: Remove duplicate records
+
+print("\nDuplicate Records Before Removal:")
+print(df.duplicated().sum())
+
+# Remove duplicate rows
+
+df = df.drop_duplicates()
+
+print("\nDuplicate Records After Removal:")
+print(df.duplicated().sum())
+
+print("\nDataset Shape After Duplicate Removal:")
+print(df.shape)
